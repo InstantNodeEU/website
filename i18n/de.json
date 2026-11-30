@@ -263,5 +263,18 @@
  "from €2.99/mo": "ab €2.99/Mon.",
  "from €3.99/mo": "ab €3.99/Mon.",
  "from €10.99/mo": "ab €10.99/Mon.",
- "MCP for AI apps": "MCP für KI-Apps"
+ "MCP for AI apps": "MCP für KI-Apps",
+ "New: let your AI run your servers": "Neu: Lass deine KI deine Server verwalten",
+ "Connect Claude, ChatGPT or Cursor to your account. It logs into your VPS, installs software and edits configs for you.": "Verbinde Claude, ChatGPT oder Cursor mit deinem Konto. Die KI loggt sich auf deinem VPS ein, installiert Software und bearbeitet Configs für dich.",
+ "See how it works": "So funktioniert es",
+ "New: MCP server": "Neu: MCP-Server",
+ "Let your AIrun your servers.": "Lass deine KI<br>deine Server verwalten.",
+ "Connect Claude, ChatGPT, Cursor or any other MCP app to your account. It logs into your VPS, installs software, edits configs, sets DNS records and orders what you ask for. Free with every account.": "Verbinde Claude, ChatGPT, Cursor oder eine andere MCP-App mit deinem Konto. Sie loggt sich auf deinem VPS ein, installiert Software, bearbeitet Configs, setzt DNS-Einträge und bestellt, was du willst. Kostenlos bei jedem Konto.",
+ "Connect once": "Einmal verbinden",
+ "Paste instantnode.eu/api/mcp into your AI app as a connector and sign in to InstantNode. Desktop apps can use a personal API token.": "Füge <code>instantnode.eu/api/mcp</code> als Connector in deine KI-App ein und melde dich bei InstantNode an. Desktop-Apps können einen persönlichen API-Token nutzen.",
+ "Ask in plain words": "Einfach fragen",
+ "\"Why is my Minecraft server lagging\", \"add a firewall rule for port 25565\", \"back up my VPS before the update\". No SSH client, no commands to look up.": "\"Warum laggt mein Minecraft-Server\", \"mach Port 25565 in der Firewall auf\", \"sichere meinen VPS vor dem Update\". Kein SSH-Client, keine Befehle nachschlagen.",
+ "It does the work": "Sie macht die Arbeit",
+ "The panel logs into your VPS over SSH for the AI, edits files on game servers and webspaces and uses the same API as you. It cannot delete servers, top up your balance or delete your account.": "Das Panel loggt sich für die KI per SSH auf deinem VPS ein, bearbeitet Dateien auf Gameservern und Webspaces und nutzt dieselbe API wie du. Server löschen, Guthaben aufladen oder dein Konto löschen kann sie nicht.",
+ "Connect in the panel": "Im Panel verbinden"
 }

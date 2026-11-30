@@ -95,18 +95,18 @@
     <symbol id="fa-gauge" viewBox="0 0 512 512"><path d="M0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0zm320 96c0-26.9-16.5-49.9-40-59.3L280 120c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 172.7c-23.5 9.5-40 32.5-40 59.3 0 35.3 28.7 64 64 64s64-28.7 64-64zM144 176a32 32 0 1 0 0-64 32 32 0 1 0 0 64zm-16 80a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm288 32a32 32 0 1 0 0-64 32 32 0 1 0 0 64zM400 144a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/></symbol>
     </svg>
     <!-- Announcement bar. Visibility is decided before paint; the close
-         button is wired in js/lunaris.js?v=xmas9. -->
-    <div class="in-announce" data-key="import2026" id="in-announce">
+         button is wired in js/lunaris.js?v=xmas10. -->
+    <div class="in-announce" data-key="mcp2026" id="in-announce">
       <div class="in-announce__icon has-ping"><span class="ping-head" style="--pw:38px" aria-hidden="true"><img src="/img/ping/ping-head.webp" width="256" height="285" alt="" decoding="async" /><img src="/img/ping/ping-head-blink.webp" width="256" height="285" alt="" decoding="async" /></span></div>
       <div>
-        <p class="in-announce__title">Bring your server over</p>
-        <p class="in-announce__text">Migrate your existing server to InstantNode in minutes.</p>
-        <a class="in-announce__btn" href="/dashboard/import">Try the Server Importer</a>
+        <p class="in-announce__title">New: let your AI run your servers</p>
+        <p class="in-announce__text">Connect Claude, ChatGPT or Cursor to your account. It logs into your VPS, installs software and edits configs for you.</p>
+        <a class="in-announce__btn" href="/mcp">See how it works</a>
       </div>
       <button aria-label="Dismiss announcement" class="in-announce__close" type="button">&#10005;</button>
     </div>
     <script data-cfasync="false">
-      (function () { try { if (!localStorage.getItem('in-announce-import2026')) document.getElementById('in-announce').classList.add('is-open'); } catch (e) { document.getElementById('in-announce').classList.add('is-open'); } })();
+      (function () { try { if (!localStorage.getItem('in-announce-mcp2026')) document.getElementById('in-announce').classList.add('is-open'); } catch (e) { document.getElementById('in-announce').classList.add('is-open'); } })();
     </script>
 
     <header class="hdr">
@@ -311,6 +311,45 @@
           </picture>
         </figure>
         <p class="rv">By combining serious hardware, honest pricing and support that actually answers, <span class="dim">we build the foundation your projects run on.</span></p>
+      </section>
+
+      <!-- ===== AI / MCP ===== -->
+      <section class="sec" id="ai">
+        <div class="pp-wrap pp-why">
+          <div class="pp-why-l">
+            <div class="pp-head">
+              <span class="badge rv">New: MCP server</span>
+              <h2 class="d2 rv">Let your AI<br />run your servers.</h2>
+              <p class="lede rv">Connect Claude, ChatGPT, Cursor or any other MCP app to your account. It logs into your VPS, installs software, edits configs, sets DNS records and orders what you ask for. Free with every account.</p>
+            </div>
+            <div class="pp-term rv" data-no-i18n>
+              <div class="pp-term-bar">claude.ai</div>
+<pre><span class="p">you</span>  Put shop.example.com on web-01
+     with nginx and https.
+
+<span class="p">ai</span>   <span class="d">server_exec web-01</span>
+     apt-get install -y nginx certbot
+     <span class="d">exit 0</span>
+<span class="p">ai</span>   <span class="d">api_request add DNS record</span>
+     A  shop.example.com -> web-01
+<span class="p">ai</span>   <span class="d">server_exec web-01</span>
+     certbot --nginx -d shop.example.com
+     <span class="d">Certificate saved, exit 0</span>
+
+<span class="p">ai</span>   Done, https://shop.example.com
+     is live on web-01.</pre>
+            </div>
+          </div>
+          <ol class="pp-rows">
+            <li class="rv"><div><h3>Connect once</h3><p>Paste <code>instantnode.eu/api/mcp</code> into your AI app as a connector and sign in to InstantNode. Desktop apps can use a personal API token.</p></div></li>
+            <li class="rv"><div><h3>Ask in plain words</h3><p>"Why is my Minecraft server lagging", "add a firewall rule for port 25565", "back up my VPS before the update". No SSH client, no commands to look up.</p></div></li>
+            <li class="rv"><div><h3>It does the work</h3><p>The panel logs into your VPS over SSH for the AI, edits files on game servers and webspaces and uses the same API as you. It cannot delete servers, top up your balance or delete your account.</p></div></li>
+          </ol>
+        </div>
+        <div class="center" style="padding: clamp(32px,4vw,48px) var(--pad)">
+          <a class="btn btn-light rv" href="/mcp">See how it works</a>
+          <a class="btn btn-ghost rv" href="/dashboard/profile?s=api">Connect in the panel</a>
+        </div>
       </section>
 
       <!-- ===== why ===== -->
@@ -659,7 +698,7 @@
       </footer>
     </main>
 
-    <script src="/js/lunaris.js?v=xmas9" defer></script>
+    <script src="/js/lunaris.js?v=xmas10" defer></script>
     <script src="/js/inn-sales.js?v=8" defer></script>
   </body>
 </html>

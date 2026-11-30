@@ -1556,6 +1556,9 @@
   var cl = document.documentElement.classList, soon = cl.contains('advent-soon');
   if (!(cl.contains('advent') || soon) || /^\/advent(\.html)?$/.test(location.pathname)) return;
   var key = soon ? 'advent2026soon' : 'advent2026';
+  // Already dismissed: leave the slot to the page's own toast instead of
+  // hiding it and showing nothing.
+  try { if (localStorage.getItem('in-announce-' + key)) return; } catch (e) {}
   var T = soon ? {
     en: ['Advent calendar', 'Starts on 1 December: a new door every day until Christmas Eve, with credit, vouchers, upgrades and servers.', 'Have a look', 'Dismiss announcement'],
     de: ['Adventskalender', 'Ab 1. Dezember jeden Tag ein neues Türchen bis Heiligabend, mit Guthaben, Gutscheinen, Upgrades und Servern.', 'Schon mal reinschauen', 'Ankündigung schließen'],
