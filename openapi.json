@@ -3085,7 +3085,7 @@
           "Game servers"
         ],
         "summary": "Install a plugin",
-        "description": "Install a plugin/mod by project id.",
+        "description": "Download a plugin or mod file into the server. `downloadUrl` is the direct file URL, `fileName` the name to store it under.",
         "parameters": [
           {
             "name": "id",
@@ -3105,8 +3105,8 @@
                 "type": "object"
               },
               "example": {
-                "projectId": "essentialsx",
-                "version": "2.20.1"
+                "downloadUrl": "https://cdn.modrinth.com/data/<project>/versions/<version>/plugin.jar",
+                "fileName": "plugin.jar"
               }
             }
           }
@@ -3141,7 +3141,7 @@
           "Game servers"
         ],
         "summary": "Remove a plugin",
-        "description": "Uninstall a plugin/mod.",
+        "description": "Remove an installed plugin or mod file by its file name.",
         "parameters": [
           {
             "name": "id",
@@ -3161,7 +3161,7 @@
                 "type": "object"
               },
               "example": {
-                "file": "EssentialsX.jar"
+                "fileName": "plugin.jar"
               }
             }
           }
@@ -3196,7 +3196,7 @@
           "Game servers"
         ],
         "summary": "Install a modpack",
-        "description": "Install a full modpack by project/version.",
+        "description": "Install a modpack from the direct download URL of its pack file.",
         "parameters": [
           {
             "name": "id",
@@ -3216,8 +3216,7 @@
                 "type": "object"
               },
               "example": {
-                "projectId": "all-the-mods-9",
-                "version": "0.2.60"
+                "downloadUrl": "https://cdn.modrinth.com/data/<project>/versions/<version>/pack.mrpack"
               }
             }
           }
@@ -3404,8 +3403,7 @@
               },
               "example": {
                 "name": "MyBot",
-                "runtime": "nodejs",
-                "plan": "starter"
+                "runtime": "nodejs"
               }
             }
           }
@@ -3791,7 +3789,7 @@
           "Bots"
         ],
         "summary": "Upgrade storage",
-        "description": "Add storage to the bot host (charged from balance).",
+        "description": "Grow the bot's disk. `diskGb` is the NEW total size in GB: larger than now, base 1 GB plus 5 GB steps (max +100 GB).",
         "parameters": [
           {
             "name": "id",
@@ -3811,7 +3809,7 @@
                 "type": "object"
               },
               "example": {
-                "extraMb": 512
+                "diskGb": 6
               }
             }
           }
@@ -3846,7 +3844,7 @@
           "Bots"
         ],
         "summary": "Install packages",
-        "description": "Install runtime dependencies. Use this generic endpoint, or the `/install/npm` and `/install/pip` subpaths for the respective package managers.",
+        "description": "Install the bot's dependencies from its manifest with the runtime's package manager (package.json, requirements.txt or Gemfile). No request body; 400 `no_manifest` if the file is missing.",
         "parameters": [
           {
             "name": "id",
@@ -3858,29 +3856,6 @@
             "description": "Resource id (UUID)."
           }
         ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "packages": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    }
-                  }
-                }
-              },
-              "example": {
-                "packages": [
-                  "discord.js"
-                ]
-              }
-            }
-          }
-        },
         "responses": {
           "200": {
             "description": "Success",
@@ -4036,7 +4011,7 @@
           "Webspaces"
         ],
         "summary": "Order a webspace",
-        "description": "Create/order a new webspace (charged from balance).",
+        "description": "Order a webspace. `planSlug` comes from GET /v1/webspaces/plans (e.g. `ws-starter`). Optional `panelPassword` (8-128 chars, letters and digits) sets the panel password the first time a panel account is created.",
         "requestBody": {
           "required": true,
           "content": {
@@ -4045,8 +4020,8 @@
                 "type": "object"
               },
               "example": {
-                "plan": "web-s",
-                "label": "my-site"
+                "planSlug": "ws-starter",
+                "domainName": "example.com"
               }
             }
           }
@@ -4195,61 +4170,6 @@
             "description": "Resource id (UUID)."
           }
         ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "example": {
-                  "ok": true
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v1/webspaces/{id}/change-plan": {
-      "post": {
-        "tags": [
-          "Webspaces"
-        ],
-        "summary": "Change plan",
-        "description": "Move the webspace to another plan.",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Resource id (UUID)."
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object"
-              },
-              "example": {
-                "plan": "web-m"
-              }
-            }
-          }
-        },
         "responses": {
           "200": {
             "description": "Success",
@@ -4451,13 +4371,13 @@
         "description": "Domain name suggestions for a query.",
         "parameters": [
           {
-            "name": "q",
+            "name": "domain",
             "in": "query",
             "required": false,
             "schema": {
               "type": "string"
             },
-            "description": "Search query."
+            "description": "Name to get suggestions for, e.g. `example` or `example.com`."
           }
         ],
         "responses": {
@@ -4496,13 +4416,13 @@
         "description": "One best suggestion for a query.",
         "parameters": [
           {
-            "name": "q",
+            "name": "domain",
             "in": "query",
             "required": false,
             "schema": {
               "type": "string"
             },
-            "description": "Search query."
+            "description": "Full domain to check, e.g. `example.com`."
           }
         ],
         "responses": {
@@ -4621,7 +4541,7 @@
               },
               "example": {
                 "domain": "example.com",
-                "years": 1
+                "periodYears": 1
               }
             }
           }
@@ -8404,6 +8324,61 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SandboxError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/webspaces/{id}/upgrade": {
+      "post": {
+        "tags": [
+          "Webspaces"
+        ],
+        "summary": "Upgrade plan",
+        "description": "Move the webspace to a bigger plan. `planId` is the `id` of a plan from GET /v1/webspaces/plans.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Resource id (UUID)."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "planId": "389a3504-8ab7-11f1-b59f-bc2411d02e4f"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "ok": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
                 }
               }
             }
