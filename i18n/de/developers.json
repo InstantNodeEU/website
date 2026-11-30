@@ -29,5 +29,6 @@
  "Desktop apps": "Desktop-Apps",
  "Claude Code, Cursor and similar apps take a personal token as Authorization: Bearer header, see the examples.": "Claude Code, Cursor und ähnliche Apps nehmen einen persönlichen Token als <code>Authorization: Bearer</code>-Header, siehe Beispiele.",
  "Limits": "Grenzen",
- "The same as for the API: no server deletion, no top-ups, no account deletion. Server login runs from the panel with the stored root password, one command at a time, at most 90 seconds each. Webspaces get file access over SFTP, no shell.": "Dieselben wie bei der API: kein Server löschen, kein Aufladen, kein Konto löschen. Der Server-Login läuft vom Panel aus mit dem gespeicherten Root-Passwort, ein Befehl pro Aufruf, höchstens 90 Sekunden. Webspaces bekommen Dateizugriff per SFTP, keine Shell."
+ "The same as for the API: no server deletion, no top-ups, no account deletion. Server login runs from the panel with the stored root password, one command at a time, at most 90 seconds each. Webspaces get file access over SFTP, no shell.": "Dieselben wie bei der API: kein Server löschen, kein Aufladen, kein Konto löschen. Der Server-Login läuft vom Panel aus mit dem gespeicherten Root-Passwort, ein Befehl pro Aufruf, höchstens 90 Sekunden. Webspaces bekommen Dateizugriff per SFTP, keine Shell.",
+ "Full setup guide on the MCP page": "<a href=\"/mcp\">Ausführliche Anleitung auf der MCP-Seite</a>"
 }
