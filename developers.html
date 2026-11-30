@@ -426,8 +426,8 @@
 
       <section class="api-stats" aria-label="At a glance">
         <div class="api-stats-inner">
-          <div class="api-stat"><div class="n">144</div><span class="l">Endpoints</span></div>
-          <div class="api-stat"><div class="n">12</div><span class="l">Resource groups</span></div>
+          <div class="api-stat"><div class="n">287</div><span class="l">Endpoints</span></div>
+          <div class="api-stat"><div class="n">13</div><span class="l">Resource groups</span></div>
           <div class="api-stat"><div class="n">22</div><span class="l">Schemas</span></div>
           <div class="api-stat"><div class="n">REST<small> / JSON</small></div><span class="l">Over HTTPS</span></div>
         </div>
@@ -516,7 +516,7 @@
               <span class="qs-badge"><i class="fa-solid fa-circle-info"></i></span>
               <div>
                 <h4>Limits</h4>
-                <p>The same as for the API: no server deletion, no top-ups, no account deletion. Server login runs from the panel with the stored root password, one command at a time, at most 90 seconds each. Webspaces get file access over SFTP, no shell.</p>
+                <p>The same as for the standard API: no server deletion, no top-ups, no account deletion. Server login runs from the panel with the stored root password, one command at a time, at most 90 seconds each. Webspaces get file access over SFTP, no shell.</p>
               </div>
             </div>
           </div>
@@ -535,6 +535,57 @@
     }
   }
 }</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="qs" id="extended" aria-label="Extended API">
+        <p class="qs-head">Extended API</p>
+        <div class="qs-layout">
+          <div class="qs-steps">
+            <div class="qs-row">
+              <span class="qs-badge">1</span>
+              <div>
+                <h4>Everything the panel can do</h4>
+                <p>On top of the standard API: file manager, console sessions, live status streams, deleting services, rDNS / PTR, sharing with managers, game server worlds, settings, players, workshop and backups, rescue mode, IPv6, one-click apps, backup downloads, extra ports, subdomains, InstantBot settings, bot environment, top-ups and more. No token can change the email, password or 2FA, create tokens or delete the account.</p>
+              </div>
+            </div>
+            <div class="qs-row">
+              <span class="qs-badge">2</span>
+              <div>
+                <h4>Apply</h4>
+                <p>In the panel under <code>Profile &rarr; API &rarr; Extended API</code>. Tell us what you want to build. Every application is reviewed by hand; that can take a very long time and there is no guarantee of approval.</p>
+              </div>
+            </div>
+            <div class="qs-row">
+              <span class="qs-badge">3</span>
+              <div>
+                <h4>Extended tokens</h4>
+                <p>After approval you create separate Extended tokens. They need two-factor authentication on your account and an IP allowlist of up to 10 addresses or ranges, and only work from there. Your standard tokens stay as they are.</p>
+              </div>
+            </div>
+            <div class="qs-row note">
+              <span class="qs-badge"><i class="fa-solid fa-circle-info"></i></span>
+              <div>
+                <h4>Safeguards</h4>
+                <p>Deleting a service needs <code>"confirm"</code> with its exact name. rDNS: at most 10 changes per address in 24 hours. Top-ups need <code>"withdrawalConsent": true</code> and return a checkout link. Every write call is listed in your activity log. The endpoints are in the reference below under <em>Extended API (approval required)</em>.</p>
+              </div>
+            </div>
+          </div>
+          <div class="qs-term">
+            <pre><code><span class="cm"># delete a server (Extended token)</span>
+<span class="pr">$</span> curl -X DELETE \
+     -H <span class="st">"Authorization: Bearer inpat_&hellip;"</span> \
+     -H <span class="st">"Content-Type: application/json"</span> \
+     -d <span class="st">'{"confirm":"web-01"}'</span> \
+     https://instantnode.eu/api/pat/v1/containers/&lt;id&gt;
+
+<span class="cm"># start a top-up, open redirectUrl in a browser</span>
+<span class="pr">$</span> curl -X POST \
+     -H <span class="st">"Authorization: Bearer inpat_&hellip;"</span> \
+     -H <span class="st">"Content-Type: application/json"</span> \
+     -d <span class="st">'{"amount":10,"provider":"mollie","withdrawalConsent":true}'</span> \
+     https://instantnode.eu/api/pat/v1/billing/topup</code></pre>
           </div>
         </div>
       </section>
