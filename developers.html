@@ -486,6 +486,58 @@
         </div>
       </section>
 
+      <section class="qs" id="mcp" aria-label="Connect an AI">
+        <p class="qs-head">Connect an AI (MCP)</p>
+        <div class="qs-layout">
+          <div class="qs-steps">
+            <div class="qs-row">
+              <span class="qs-badge">1</span>
+              <div>
+                <h4>Remote MCP server</h4>
+                <p>Claude, ChatGPT, Cursor and other AI apps can manage your account through our MCP server at <code>https://instantnode.eu/api/mcp</code>: services, ordering, backups, firewall, domains and DNS, and logging into your VPS to run commands, install software and edit configs.</p>
+              </div>
+            </div>
+            <div class="qs-row">
+              <span class="qs-badge">2</span>
+              <div>
+                <h4>Web apps like claude.ai and ChatGPT</h4>
+                <p>Add a custom connector, paste the URL, sign in to InstantNode and click Allow. The app gets its own token, listed under <code>Profile &rarr; API</code> as <code>MCP: &lt;app&gt;</code>. Revoke it there to disconnect.</p>
+              </div>
+            </div>
+            <div class="qs-row">
+              <span class="qs-badge">3</span>
+              <div>
+                <h4>Desktop apps</h4>
+                <p>Claude Code, Cursor and similar apps take a personal token as <code>Authorization: Bearer</code> header, see the examples.</p>
+              </div>
+            </div>
+            <div class="qs-row note">
+              <span class="qs-badge"><i class="fa-solid fa-circle-info"></i></span>
+              <div>
+                <h4>Limits</h4>
+                <p>The same as for the API: no server deletion, no top-ups, no account deletion. Server login runs from the panel with the stored root password, one command at a time, at most 90 seconds each. Webspaces get file access over SFTP, no shell.</p>
+              </div>
+            </div>
+          </div>
+          <div class="qs-term">
+            <pre><code><span class="cm"># Claude Code</span>
+<span class="pr">$</span> claude mcp add --transport http instantnode \
+     <span class="st">https://instantnode.eu/api/mcp</span> \
+     --header <span class="st">"Authorization: Bearer inpat_&hellip;"</span>
+
+<span class="cm"># Cursor, mcp.json</span>
+{
+  <span class="st">"mcpServers"</span>: {
+    <span class="st">"instantnode"</span>: {
+      <span class="st">"url"</span>: <span class="st">"https://instantnode.eu/api/mcp"</span>,
+      <span class="st">"headers"</span>: { <span class="st">"Authorization"</span>: <span class="st">"Bearer inpat_&hellip;"</span> }
+    }
+  }
+}</code></pre>
+          </div>
+        </div>
+      </section>
+
       <section class="swagger-shell">
         <p class="sec-label">Full reference &middot; try requests live with your token</p>
         <div id="swagger" aria-label="OpenAPI reference"></div>
