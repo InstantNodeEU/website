@@ -1260,48 +1260,6 @@
         }
       }
     },
-    "/v1/containers/{id}/rdns/mark-applied": {
-      "post": {
-        "tags": [
-          "Provisioning"
-        ],
-        "summary": "Mark rDNS as applied",
-        "description": "Acknowledge that a requested reverse-DNS (PTR) change has been applied.",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Resource id (UUID)."
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "example": {
-                  "ok": true
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/v1/containers/{id}/password": {
       "post": {
         "tags": [
