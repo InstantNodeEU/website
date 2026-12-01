@@ -9,12 +9,16 @@
   if (window.innAds) return;
 
   // Adsterra Publisher dashboard > instantnode.eu > Get code.
-  // banner: { key, src } from the atOptions snippet; native: { id: 'container-...', src }.
+  // Units: website 6244961, Native 32603544, Banner 320x50 32603545, Banner 728x90 32603546.
   var UNITS = {
-    banner728: null,
-    banner320: null,
-    native: null
+    banner728: { key: "6313550ceff2386c6476ebe8ca8342d1", src: "https://bauval.org/22/6313550ceff2386c6476ebe8ca8342d1" },
+    banner320: { key: "3dfda1129da7455ab87f550c19ae1c67", src: "https://bauval.org/22/3dfda1129da7455ab87f550c19ae1c67" },
+    native: { id: "container-3242c6a1f95bd506dc12e2c1280d7eb7", src: "https://bauval.org/21/3242c6a1f95bd506dc12e2c1280d7eb7" }
   };
+
+  // ponytail: OFF until Adsterra blocks dating/casino/scareware for us (2026-12-01 test showed all three;
+  // the self-serve dashboard only has an "Adult ads" switch). true = no unit is ever placed.
+  var OFF = true;
 
   // Never on legal texts, contact/cancellation/abuse, error pages, the panel or login.
   var NO_ADS = /^\/(de|terms|privacy|imprint|withdrawal|payment|partner-terms|standards|sources|dpa|fair-use|abuse|cancel-contract|contact|unsubscribed|offline|404|free|dashboard|admin|auth|login|legal)(\.html)?(\/|$)/;
@@ -47,7 +51,7 @@
     var u;
     if (kind === 'banner') u = (el.offsetWidth || window.innerWidth) >= 760 && UNITS.banner728 || UNITS.banner320;
     else u = UNITS.native;
-    if (!u || el.childElementCount) return false;
+    if (OFF || !u || el.childElementCount) return false;
     css();
     el.classList.add('inn-ad');
     el.setAttribute('aria-label', LABEL);
