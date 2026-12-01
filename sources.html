@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
 <!-- InstantNode consent banner -->
-<script src="/js/inn-lang.js?v=39" defer></script><script src="/js/inn-currency.js?v=3" defer></script><script src="/js/inn-consent.js" defer></script>
+<script src="/js/inn-lang.js?v=39" defer></script><script src="/js/inn-currency.js?v=3" defer></script><script src="/js/inn-consent.js?v=2" defer></script>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title>Sources | InstantNode</title>
@@ -221,7 +221,7 @@
         <li><strong>SumUp</strong> - Payment processing for credit and debit card transactions. SumUp Card widget loaded from gateway.sumup.com (required by SumUp). &middot; <a href="https://sumup.com/" target="_blank" rel="noopener noreferrer">sumup.com/</a></li>
         <li><strong>OxaPay</strong> - Cryptocurrency payment gateway. &middot; <a href="https://oxapay.com/" target="_blank" rel="noopener noreferrer">oxapay.com/</a></li>
         <li><strong>InstantBlock</strong> - WASM-based bot verification. SDK loaded from bots-wont.bypass.fyi (required). &middot; <a href="https://bots-wont.bypass.fyi" target="_blank" rel="noopener noreferrer">bots-wont.bypass.fyi</a></li>
-        <li><strong>Silktide Consent Manager</strong> - Cookie consent management platform. Script loaded from the jsDelivr CDN (required for GDPR consent). &middot; <a href="https://silktide.com/consent-manager/" target="_blank" rel="noopener noreferrer">silktide.com/consent-manager/</a></li>
+        <li><strong>Adsterra</strong> - Advertising network for the ads on our info pages and in the free Minecraft area. Scripts loaded from Adsterra's servers, only after consent. &middot; <a href="https://adsterra.com/" target="_blank" rel="noopener noreferrer">adsterra.com</a></li>
         <li><strong>three.js 0.184.0</strong> <em>(MIT)</em> - WebGL 3D graphics library used for the animated 3D objects on the authentication pages. Bundled into the frontend build. &middot; <a href="https://threejs.org/" target="_blank" rel="noopener noreferrer">threejs.org/</a> &middot; served locally</li>
         <li><strong>@simplewebauthn 13.x</strong> <em>(MIT)</em> - WebAuthn/passkey library for passwordless authentication and second-factor login. Bundled into the frontend build. &middot; <a href="https://simplewebauthn.dev/" target="_blank" rel="noopener noreferrer">simplewebauthn.dev/</a> &middot; served locally</li>
         <li><strong>Discord OAuth2</strong> - Social login and account linking via Discord API v10. &middot; <a href="https://discord.com/developers/" target="_blank" rel="noopener noreferrer">discord.com/developers/</a></li>
@@ -320,6 +320,7 @@
             <a href="/standards">Standards</a>
             <a href="/sources">Sources</a>
             <a href="/cancel-contract">Cancel contracts here</a>
+            <a href="#" onclick="window.innConsent&&innConsent.open();return false">Cookie settings</a>
           </div>
         </div>
         <div class="ftr-badges">

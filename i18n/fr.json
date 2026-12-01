@@ -272,5 +272,6 @@
  "\"Why is my Minecraft server lagging\", \"add a firewall rule for port 25565\", \"back up my VPS before the update\". No SSH client, no commands to look up.": "\"Pourquoi mon serveur Minecraft lag\", \"ouvre le port 25565 dans le pare-feu\", \"sauvegarde mon VPS avant la mise à jour\". Pas de client SSH, pas de commandes à chercher.",
  "It does the work": "Elle fait le travail",
  "The panel logs into your VPS over SSH for the AI, edits files on game servers and webspaces and uses the same API as you. It cannot delete servers, top up your balance or delete your account.": "Le panel se connecte en SSH à ton VPS pour l'IA, modifie des fichiers sur les serveurs de jeu et webspaces et utilise la même API que toi. Elle ne peut pas supprimer de serveur, recharger ton solde ni supprimer ton compte.",
- "Connect in the panel": "Connecter dans le panel"
+ "Connect in the panel": "Connecter dans le panel",
+ "Cookie settings": "Paramètres des cookies"
 }

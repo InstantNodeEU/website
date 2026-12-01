@@ -5,13 +5,31 @@
  * (.in-announce card + .in-cta__btn blue pill buttons). */
 (function () {
   'use strict';
-  var KEY = 'inn_consent_v1';
+  var KEY = 'inn_consent_v2'; // v2 (2026-12-01): Adsterra named, everyone is asked again
   var MAXAGE_DAYS = 180; // re-ask after 6 months
 
+  // ponytail: EN + DE only, FR/ES visitors get the English banner
+  var DE = /^de/.test(((function () { try { return JSON.parse(localStorage.getItem('inn_ui_prefs') || '{}').locale; } catch (e) { return ''; } })() || document.documentElement.lang || navigator.language || ''));
+  var T = DE ? {
+    title: 'Deine Privatsphäre', necessary: 'Notwendig', necessaryDesc: 'Für den Betrieb der Seite nötig (Sicherheit, Sitzung). Immer aktiv.',
+    intro: 'Wir nutzen Cookies für den Betrieb der Seite, für Statistik und - nur mit deiner Einwilligung - für Werbung unseres Partners Adsterra. Notwendige Cookies sind immer aktiv. Mehr in der <a href="/de/privacy">Datenschutzerklärung</a>.',
+    manage: 'Einstellungen', reject: 'Alle ablehnen', save: 'Auswahl speichern', accept: 'Alle akzeptieren', aria: 'Cookie-Einstellungen',
+    analytics: ['Statistik', 'Anonyme Nutzungsstatistik, damit wir die Seite verbessern können (Google Analytics).'],
+    ads: ['Werbung', 'Anzeigen von Adsterra (AD MARKET LIMITED, Zypern) auf unseren Info-Seiten und im Free-Minecraft-Bereich. Dabei werden Cookies gesetzt und IP-Adresse sowie Geräte- und Nutzungsdaten an Adsterra übermittelt, auch in die VAE. Ohne Einwilligung wird nichts geladen.'],
+    prefs: ['Präferenzen', 'Merkt sich Einstellungen wie Sprache und Layout.']
+  } : {
+    title: 'We value your privacy', necessary: 'Necessary', necessaryDesc: 'Required for the site to work (security, session). Always active.',
+    intro: 'We use cookies to run the site, understand traffic and - only with your consent - show ads from our partner Adsterra. Necessary cookies are always on. See our <a href="/privacy">Privacy Policy</a>.',
+    manage: 'Manage', reject: 'Reject all', save: 'Save choices', accept: 'Accept all', aria: 'Cookie settings',
+    analytics: ['Analytics', 'Anonymous usage statistics so we can improve the site (Google Analytics).'],
+    ads: ['Advertising', 'Ads by Adsterra (AD MARKET LIMITED, Cyprus) on our info pages and in the free Minecraft area. This sets cookies and sends your IP address and device and usage data to Adsterra, including to the UAE. Nothing is loaded without your consent.'],
+    prefs: ['Preferences', 'Remember choices like language and layout.']
+  };
+
   var CATS = [
-    { id: 'analytics', label: 'Analytics', desc: 'Anonymous usage statistics so we can improve the site (Google Analytics).', signals: ['analytics_storage'] },
-    { id: 'ads', label: 'Advertising', desc: 'Measure ad performance and show relevant ads.', signals: ['ad_storage', 'ad_user_data', 'ad_personalization'] },
-    { id: 'prefs', label: 'Preferences', desc: 'Remember choices like language and layout.', signals: ['functionality_storage', 'personalization_storage'] }
+    { id: 'analytics', label: T.analytics[0], desc: T.analytics[1], signals: ['analytics_storage'] },
+    { id: 'ads', label: T.ads[0], desc: T.ads[1], signals: ['ad_storage', 'ad_user_data', 'ad_personalization'] },
+    { id: 'prefs', label: T.prefs[0], desc: T.prefs[1], signals: ['functionality_storage', 'personalization_storage'] }
   ];
 
   function gtag() { window.dataLayer = window.dataLayer || []; if (window.gtag) return window.gtag.apply(null, arguments); window.dataLayer.push(arguments); }
@@ -28,7 +46,18 @@
     gtag('consent', 'update', consent);
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: 'inn_consent_update', inn_consent: cats });
+    if (cats.ads) ads();
+    try { document.dispatchEvent(new CustomEvent('inn:consent', { detail: cats })); } catch (e) {}
     return consent;
+  }
+  // Adsterra only ever loads from here, after an opt-in. inn-ads.js decides the
+  // page (marketing pages, logged-out visitors) itself. ?d= busts the 4 h edge cache daily.
+  function ads() {
+    if (window.innAds || document.querySelector('script[data-inn-ads]')) return;
+    var s = document.createElement('script');
+    s.src = '/js/inn-ads.js?d=' + new Date().toISOString().slice(0, 10);
+    s.async = true; s.setAttribute('data-inn-ads', '1');
+    document.head.appendChild(s);
   }
   function save(cats) {
     var consent = apply(cats);
@@ -72,23 +101,23 @@
     css();
     var prev = load();
     var initial = (prev && prev.cats) || { analytics: false, ads: false, prefs: false };
-    root = document.createElement('div'); root.className = 'innc'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', 'Cookie settings');
+    root = document.createElement('div'); root.className = 'innc'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', T.aria);
     var catsHtml = CATS.map(function (c) {
       return '<div class="innc-cat"><label class="innc-sw"><input type="checkbox" data-cat="' + c.id + '"' + (initial[c.id] ? ' checked' : '') + '><span class="innc-sl"></span></label>' +
         '<div><h3>' + c.label + '</h3><span>' + c.desc + '</span></div></div>';
     }).join('');
     root.innerHTML =
-      '<h2>We value your privacy</h2>' +
-      '<p>We use cookies to run the site, understand traffic and (with your consent) measure ads. Necessary cookies are always on. See our <a href="/privacy">Privacy Policy</a>.</p>' +
+      '<h2>' + T.title + '</h2>' +
+      '<p>' + T.intro + '</p>' +
       '<div class="innc-cats">' +
-        '<div class="innc-cat"><label class="innc-sw"><input type="checkbox" checked disabled><span class="innc-sl"></span></label><div><h3>Necessary</h3><span>Required for the site to work (security, session). Always active.</span></div></div>' +
+        '<div class="innc-cat"><label class="innc-sw"><input type="checkbox" checked disabled><span class="innc-sl"></span></label><div><h3>' + T.necessary + '</h3><span>' + T.necessaryDesc + '</span></div></div>' +
         catsHtml +
       '</div>' +
       '<div class="innc-row">' +
-        '<button class="innc-btn innc-link" data-act="manage">Manage</button>' +
-        '<button class="innc-btn innc-ghost" data-act="reject">Reject all</button>' +
-        '<button class="innc-btn innc-ghost" data-act="save" style="display:none">Save choices</button>' +
-        '<button class="innc-btn innc-primary" data-act="accept">Accept all</button>' +
+        '<button class="innc-btn innc-link" data-act="manage">' + T.manage + '</button>' +
+        '<button class="innc-btn innc-ghost" data-act="reject">' + T.reject + '</button>' +
+        '<button class="innc-btn innc-ghost" data-act="save" style="display:none">' + T.save + '</button>' +
+        '<button class="innc-btn innc-primary" data-act="accept">' + T.accept + '</button>' +
       '</div>';
     document.body.appendChild(root);
     var catsBox = root.querySelector('.innc-cats');
@@ -112,6 +141,7 @@
 
   window.innConsent = {
     open: function () { show(true); },
+    cats: function () { var s = load(); return fresh(s) ? s.cats : null; },
     acceptAll: function () { save({ analytics: true, ads: true, prefs: true }); },
     rejectAll: function () { save({ analytics: false, ads: false, prefs: false }); }
   };

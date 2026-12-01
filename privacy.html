@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
 <!-- InstantNode consent banner -->
-<script src="/js/inn-lang.js?v=36" defer></script><script src="/js/inn-currency.js?v=3" defer></script><script src="/js/inn-consent.js" defer></script>
+<script src="/js/inn-lang.js?v=36" defer></script><script src="/js/inn-currency.js?v=3" defer></script><script src="/js/inn-consent.js?v=2" defer></script>
     <meta charset="utf-8" />    <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title>Privacy Policy | InstantNode</title>
     <meta content="Privacy Policy for InstantNode." name="description" />
@@ -18,7 +18,7 @@
     <link href="/favicon.ico" rel="icon" sizes="32x32" />
     <link as="font" href="fonts/Satoshi.woff" rel="preload" type="font/woff2" crossorigin />
     <link href="css/fonts.css" rel="stylesheet" />
-    <link href="css/lunaris.css?v=xmas1" rel="stylesheet" />
+    <link href="css/lunaris.css?v=ev1796139312" rel="stylesheet" />
     <link rel="discord:component-embed" type="application/json" href="https://instantnode.eu/discord-embed.json">
 </head>
   <body>
@@ -203,7 +203,7 @@
       <section class="prose-hero">
         <span class="badge rv">Legal</span>
         <h1 class="d2 rv">Privacy Policy</h1>
-        <p class="lede rv">Last updated: November 17, 2026 (v2.15)</p>
+        <p class="lede rv">Last updated: December 1, 2026 (v2.16)</p>
       </section>
 
       <div class="prose">
@@ -292,11 +292,13 @@
 
 <section>
     <h2>11. Payments and Balance Top-ups</h2>
-    <p>For payments and balance top-ups, various payment methods may be offered in the panel depending on the configuration, in particular Stripe and OxaPay. PayPal was offered until November 1, 2026 and is no longer used for new payments. If you use such a payment method, the data required for processing the payment is transmitted to the selected payment service provider. This may include in particular name, email address, billing data, amount, currency, payment references and transaction identifiers.</p>
-    <p>If you choose Klarna, Stripe passes the data needed for the payment (name, email address, amount and, if provided, billing address) to Klarna Bank AB (publ), Sveavägen 46, 111 34 Stockholm, Sweden. Klarna processes this data as an independent controller and may carry out identity and credit checks; the legal basis is Art. 6(1)(b) GDPR. Klarna's privacy notice: <a href="https://www.klarna.com/international/privacy-policy/" target="_blank" rel="noopener noreferrer">www.klarna.com/international/privacy-policy/</a>.</p>
+    <p>For payments and balance top-ups, various payment methods may be offered in the panel depending on the configuration, in particular Mollie, Stripe and OxaPay. PayPal was offered until November 1, 2026 and is no longer used for new payments. If you use such a payment method, the data required for processing the payment is transmitted to the selected payment service provider. This may include in particular name, email address, billing data, amount, currency, payment references and transaction identifiers.</p>
+    <p>Mollie B.V., Keizersgracht 126, 1015 CW Amsterdam, Netherlands, processes top-ups by bank transfer, iDEAL | Wero, Pay by Bank, Klarna, EPS, Bancontact and other local payment methods. For this we transmit the amount, a pseudonymous customer and order reference and, depending on the method, your email address (bank transfer) or your name, email address and billing address (Klarna, Riverty). Mollie processes this data as an independent controller; the legal basis is Art. 6(1)(b) GDPR. Mollie's privacy statement: <a href="https://www.mollie.com/privacy" target="_blank" rel="noopener noreferrer">www.mollie.com/privacy</a>. Card payments, Apple Pay, Google Pay, Wero and Revolut Pay are processed by Stripe.</p>
+    <p>If you choose Klarna, Mollie (or, for earlier payments, Stripe) passes the data needed for the payment (name, email address, amount and, if provided, billing address) to Klarna Bank AB (publ), Sveavägen 46, 111 34 Stockholm, Sweden. Klarna processes this data as an independent controller and may carry out identity and credit checks; the legal basis is Art. 6(1)(b) GDPR. Klarna's privacy notice: <a href="https://www.klarna.com/international/privacy-policy/" target="_blank" rel="noopener noreferrer">www.klarna.com/international/privacy-policy/</a>.</p>
+    <p>If you choose Riverty, Mollie passes the same data to Riverty GmbH, Gütersloher Str. 123, 33415 Verl, Germany. Riverty processes it as an independent controller and may carry out identity and credit checks; the legal basis is Art. 6(1)(b) GDPR. Riverty's privacy notice is available on riverty.com.</p>
     <p>For crypto payments via OxaPay, we transmit only a pseudonymous order reference, the amount and the currency - no name and no email address.</p>
     <p>The actual processing of the payment is carried out by the respective payment service provider under its own data protection responsibility. Their data protection information applies in addition.</p>
-    <p>Card refunds are processed through Stripe. The refund record is kept together with your invoices for the statutory retention period.</p>
+    <p>Refunds are processed through the payment service provider of the original payment (Mollie or Stripe). The refund record is kept together with your invoices for the statutory retention period.</p>
 </section>
 
 <section>
@@ -350,13 +352,17 @@
 </section>
 
 <section>
-    <h2>19. Consent Management with Silktide Consent Manager</h2>
-    <p>To obtain and manage your consent for non-essential cookies and comparable technologies, we use the Silktide Consent Manager. The associated script is loaded via the jsDelivr content delivery network. Your consent decisions are stored so that they can be respected on subsequent visits. The use of this consent banner is necessary in order to comply with the legal requirements for consent and to enable you to manage your choices.</p>
+    <h2>19. Consent Management</h2>
+    <p>To obtain and manage your consent for non-essential cookies and comparable technologies, we use our own consent banner. It is loaded from our own server and does not transmit any data to third parties. Your choice (which categories you allowed and when) is stored in the local storage of your browser under the key <code>inn_consent_v2</code>, so that it can be respected on subsequent visits; after six months we ask again.</p>
+    <p>You can change or withdraw your choice at any time via &quot;Cookie settings&quot; in the footer of the website or in the panel. The legal basis is Art. 6(1)(c) GDPR in conjunction with Art. 7(1) GDPR (proof of consent); storing the choice on your device is necessary for this within the meaning of &sect; 25(2) No. 2 TDDDG.</p>
 </section>
 
 <section>
-    <h2>20. Advertising with Google AdSense</h2>
-    <p>We may display advertising via Google AdSense, a service provided by Google. Advertising cookies and comparable technologies are only set after you have given your consent via the consent manager. In this context, technical data such as the IP address and device and usage information may be transmitted to Google and used to deliver and measure advertising. The legal basis is your consent pursuant to Art. 6(1)(a) GDPR, which you can withdraw at any time with effect for the future via the consent settings.</p>
+    <h2>20. Advertising with Adsterra</h2>
+    <p>On our informational pages and in the free Minecraft area of the panel, we display advertising via the advertising network Adsterra, operated by AD MARKET LIMITED, Christaki Kranou 49, Germasogeia, 4041 Limassol, Cyprus, together with its affiliate ADMEDIA LLC FZ, Dubai, United Arab Emirates (&quot;Adsterra&quot;). There is no advertising on our legal pages, the contact, cancellation and abuse pages, and the rest of the panel. On the website, ads are only shown to visitors who are not logged in.</p>
+    <p>Adsterra's scripts are only loaded after you have consented to the category &quot;Advertising&quot; in our consent banner. Without your consent, no connection to Adsterra is established. Once loaded, Adsterra sets cookies and comparable technologies on your device and processes your IP address, browser and device information, the page visited, the referring page and your interactions with the ads (impressions, clicks) in order to select, deliver and bill ads, to prevent fraud and to measure their performance. Adsterra may pass this data on to advertisers and advertising partners in its network. How long the cookies remain on your device is determined by Adsterra.</p>
+    <p>The legal basis for storing and reading information on your device is &sect; 25(1) TDDDG, and for the further processing Art. 6(1)(a) GDPR, in each case your consent. You can withdraw it at any time with effect for the future via &quot;Cookie settings&quot;; from the next page view on, no more ads are loaded.</p>
+    <p>For the collection of the data on our pages and its transmission to Adsterra, we and Adsterra are jointly responsible within the meaning of Art. 26 GDPR. For all further processing, Adsterra alone is responsible. You can assert your rights against us as well as against Adsterra. Adsterra may process data outside the European Economic Area, including in the United Arab Emirates, for which there is no adequacy decision of the European Commission; according to Adsterra, such transfers are based on EU standard contractual clauses (Art. 46(2)(c) GDPR). Further information: <a href="https://adsterra.com/privacy-policy/" target="_blank" rel="noopener noreferrer">adsterra.com/privacy-policy</a>.</p>
 </section>
 
 <section>
@@ -377,7 +383,7 @@
     <ul>
       <li>whether your IP address belongs to a VPN, proxy, Tor or hosting/data centre network. For this we compare it with publicly available lists that we download and store on our own servers. Your IP address is not sent to third parties for this check;</li>
       <li>whether your IP address or a payment card used in your account was used in the last 30 days by a customer account that we suspended for misuse;</li>
-      <li>whether the country of your payment card, which our payment provider Stripe reports to us together with a pseudonymous card identifier (fingerprint), matches the country of your IP address as determined by Cloudflare, and which payment methods you have used.</li>
+      <li>whether the country of your payment card, which our payment providers Stripe and Mollie report to us together with a pseudonymous card identifier (fingerprint), matches the country of your IP address as determined by Cloudflare, and which payment methods you have used.</li>
     </ul>
     <p>Depending on the result, the sign-up or order is refused, or your account can run only one server until it is 14 days old and you have paid at least 10 EUR in total. The legal basis is Art. 6(1)(b) GDPR (steps prior to entering into a contract) and Art. 6(1)(f) GDPR on the basis of our legitimate interest in protecting our infrastructure, our IP addresses and third parties from misuse. See section 28 for your rights regarding these automated decisions.</p>
     <p><strong>Risk overview for our staff.</strong> To prevent fraud and misuse, our staff can see in the customer panel the IP addresses you signed in from, with the country (looked up in a database on our own servers), whether these addresses belong to a VPN, hosting or Tor network, the last four digits and the country of payment cards you paid with, and customer accounts linked to yours by the same IP address, the same payment card or balance transfers. The legal basis is Art. 6(1)(f) GDPR on the basis of our legitimate interest in preventing fraud and misuse. This information is not shared with third parties.</p>
@@ -388,10 +394,10 @@
     <h2>24. Recipients of Data</h2>
     <p>Personal data may be transmitted to external recipients insofar as this is necessary for the stated purposes. These include in particular:</p>
     <ul>
-        <li>Payment service providers such as Stripe and OxaPay (PayPal only for payments made until November 1, 2026).</li>
+        <li>Payment service providers such as Mollie, Stripe and OxaPay (PayPal only for payments made until November 1, 2026).</li>
         <li>The email transport (SMTP) provider configured for sending transactional emails.</li>
         <li>Bot protection and security services such as InstantBlock.</li>
-        <li>Consent management and advertising services such as Silktide Consent Manager and Google AdSense.</li>
+        <li>The advertising network Adsterra (AD MARKET LIMITED, Cyprus, and ADMEDIA LLC FZ, United Arab Emirates), only with your consent (see section 20).</li>
         <li>The domain registrar Porkbun (for domain registration and WHOIS data).</li>
         <li>OAuth and identity services such as Discord, Google and GitHub.</li>
         <li>Technical infrastructure and management services such as Tube-Hosting (rented servers and DDoS filtering), Cloudflare (CDN/proxy), Proxmox or VNC-related systems.</li>
@@ -403,7 +409,7 @@
 
 <section>
     <h2>25. International Transfers</h2>
-    <p>Some of the providers used may process data in countries outside the European Union or the European Economic Area, in particular in the USA. Where this is the case, we ensure appropriate safeguards, such as adequacy decisions, certification under the EU-US Data Privacy Framework, EU standard contractual clauses (SCCs), or comparable protective mechanisms of the respective provider, insofar as no statutory permission directly applies.</p>
+    <p>Some of the providers used may process data in countries outside the European Union or the European Economic Area, in particular in the USA and, for advertising via Adsterra, in the United Arab Emirates. Where this is the case, we ensure appropriate safeguards, such as adequacy decisions, certification under the EU-US Data Privacy Framework, EU standard contractual clauses (SCCs), or comparable protective mechanisms of the respective provider, insofar as no statutory permission directly applies.</p>
 </section>
 
 <section>
@@ -508,6 +514,7 @@
             <a href="/standards">Standards</a>
             <a href="/sources">Sources</a>
             <a href="/cancel-contract">Cancel contracts here</a>
+            <a href="#" onclick="window.innConsent&&innConsent.open();return false">Cookie settings</a>
           </div>
         </div>
         <div class="ftr-badges">
@@ -531,6 +538,7 @@
       </footer>
     </main>
 
-    <script src="/js/lunaris.js?v=xmas10" defer></script>
-  </body>
+    <script src="/js/lunaris.js?v=ev1796139120" defer></script>
+  <script src="/api/v1/public/events/site.js?v=ev1796138568" defer></script>
+</body>
 </html>

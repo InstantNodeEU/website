@@ -2,7 +2,7 @@
 <html lang="de">
   <head>
 <!-- InstantNode consent banner -->
-<script src="/js/inn-lang.js?v=36" defer></script><script src="/js/inn-consent.js" defer></script>
+<script src="/js/inn-lang.js?v=36" defer></script><script src="/js/inn-consent.js?v=2" defer></script>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title>Datenschutzerklärung | InstantNode</title>
@@ -19,7 +19,7 @@
     <link href="/favicon.ico" rel="icon" sizes="32x32" />
     <link as="font" href="/fonts/Satoshi.woff" rel="preload" type="font/woff2" crossorigin />
     <link href="/css/fonts.css" rel="stylesheet" />
-    <link href="/css/lunaris.css?v=xmas1" rel="stylesheet" />
+    <link href="/css/lunaris.css?v=ev1796139312" rel="stylesheet" />
     <link rel="discord:component-embed" type="application/json" href="https://instantnode.eu/discord-embed.json">
 </head>
   <body>
@@ -205,7 +205,7 @@
       <section class="prose-hero">
         <span class="badge">Rechtliches</span>
         <h1 class="d2">Datenschutzerklärung</h1>
-        <p class="lede">Stand: 17. November 2026 (v2.15)</p>
+        <p class="lede">Stand: 1. Dezember 2026 (v2.16)</p>
       </section>
 
       <!-- ===== content ===== -->
@@ -294,11 +294,13 @@
 
 <section>
     <h2>11. Zahlungen und Guthabenaufladungen</h2>
-    <p>Für Zahlungen und Guthabenaufladungen können im Panel je nach Konfiguration verschiedene Zahlungsarten angeboten werden, insbesondere Stripe und OxaPay. PayPal wurde bis zum 1. November 2026 angeboten und wird für neue Zahlungen nicht mehr genutzt. Wenn Sie eine solche Zahlungsart nutzen, werden die für die Zahlungsabwicklung erforderlichen Daten an den ausgewählten Zahlungsdienstleister übermittelt. Hierzu können insbesondere Name, E-Mail-Adresse, Abrechnungsdaten, Betrag, Währung, Zahlungsreferenzen und Transaktionskennungen gehören.</p>
-    <p>Wenn Sie Klarna wählen, übermittelt Stripe die für die Zahlung erforderlichen Daten (Name, E-Mail-Adresse, Betrag und, falls angegeben, Rechnungsadresse) an die Klarna Bank AB (publ), Sveavägen 46, 111 34 Stockholm, Schweden. Klarna verarbeitet diese Daten als eigener Verantwortlicher und kann Identitäts- und Bonitätsprüfungen durchführen; Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Datenschutzhinweise von Klarna: <a href="https://www.klarna.com/de/datenschutz/" target="_blank" rel="noopener noreferrer">www.klarna.com/de/datenschutz/</a>.</p>
+    <p>Für Zahlungen und Guthabenaufladungen können im Panel je nach Konfiguration verschiedene Zahlungsarten angeboten werden, insbesondere Mollie, Stripe und OxaPay. PayPal wurde bis zum 1. November 2026 angeboten und wird für neue Zahlungen nicht mehr genutzt. Wenn Sie eine solche Zahlungsart nutzen, werden die für die Zahlungsabwicklung erforderlichen Daten an den ausgewählten Zahlungsdienstleister übermittelt. Hierzu können insbesondere Name, E-Mail-Adresse, Abrechnungsdaten, Betrag, Währung, Zahlungsreferenzen und Transaktionskennungen gehören.</p>
+    <p>Aufladungen per Überweisung, iDEAL | Wero, Pay by Bank, Klarna, EPS, Bancontact und weiteren lokalen Zahlungsarten wickelt die Mollie B.V., Keizersgracht 126, 1015 CW Amsterdam, Niederlande, ab. Dafür übermitteln wir den Betrag, eine pseudonyme Kunden- und Bestellreferenz und je nach Zahlungsart Ihre E-Mail-Adresse (Überweisung) oder Ihren Namen, Ihre E-Mail-Adresse und Ihre Rechnungsadresse (Klarna, Riverty). Mollie verarbeitet diese Daten als eigener Verantwortlicher; Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Datenschutzerklärung von Mollie: <a href="https://www.mollie.com/privacy" target="_blank" rel="noopener noreferrer">www.mollie.com/privacy</a>. Kartenzahlungen, Apple Pay, Google Pay, Wero und Revolut Pay wickelt Stripe ab.</p>
+    <p>Wenn Sie Klarna wählen, übermittelt Mollie (bei früheren Zahlungen Stripe) die für die Zahlung erforderlichen Daten (Name, E-Mail-Adresse, Betrag und, falls angegeben, Rechnungsadresse) an die Klarna Bank AB (publ), Sveavägen 46, 111 34 Stockholm, Schweden. Klarna verarbeitet diese Daten als eigener Verantwortlicher und kann Identitäts- und Bonitätsprüfungen durchführen; Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Datenschutzhinweise von Klarna: <a href="https://www.klarna.com/de/datenschutz/" target="_blank" rel="noopener noreferrer">www.klarna.com/de/datenschutz/</a>.</p>
+    <p>Wenn Sie Riverty wählen, übermittelt Mollie dieselben Daten an die Riverty GmbH, Gütersloher Str. 123, 33415 Verl, Deutschland. Riverty verarbeitet sie als eigener Verantwortlicher und kann Identitäts- und Bonitätsprüfungen durchführen; Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Die Datenschutzhinweise von Riverty finden Sie auf riverty.com.</p>
     <p>Bei Krypto-Zahlungen über OxaPay übermitteln wir nur eine pseudonyme Bestellreferenz, den Betrag und die Währung - keinen Namen und keine E-Mail-Adresse.</p>
     <p>Die eigentliche Abwicklung der Zahlung erfolgt durch den jeweiligen Zahlungsdienstleister in eigener datenschutzrechtlicher Verantwortung. Ergänzend gelten dessen Datenschutzhinweise.</p>
-    <p>Erstattungen auf Zahlungskarten wickeln wir über Stripe ab. Der Erstattungsbeleg wird zusammen mit Ihren Rechnungen für die gesetzliche Aufbewahrungsdauer gespeichert.</p>
+    <p>Erstattungen wickeln wir über den Zahlungsdienstleister der ursprünglichen Zahlung ab (Mollie oder Stripe). Der Erstattungsbeleg wird zusammen mit Ihren Rechnungen für die gesetzliche Aufbewahrungsdauer gespeichert.</p>
 </section>
 
 <section>
@@ -352,13 +354,17 @@
 </section>
 
 <section>
-    <h2>19. Einwilligungsverwaltung mit dem Silktide Consent Manager</h2>
-    <p>Zur Einholung und Verwaltung Ihrer Einwilligung für nicht notwendige Cookies und vergleichbare Technologien setzen wir den Silktide Consent Manager ein. Das zugehörige Skript wird über das Content-Delivery-Netzwerk jsDelivr geladen. Ihre Einwilligungsentscheidungen werden gespeichert, damit sie bei späteren Besuchen berücksichtigt werden können. Der Einsatz dieses Einwilligungsbanners ist erforderlich, um die gesetzlichen Anforderungen an Einwilligungen zu erfüllen und Ihnen die Verwaltung Ihrer Auswahl zu ermöglichen.</p>
+    <h2>19. Einwilligungsverwaltung</h2>
+    <p>Zur Einholung und Verwaltung Ihrer Einwilligung für nicht notwendige Cookies und vergleichbare Technologien setzen wir ein eigenes Einwilligungsbanner ein. Es wird von unserem eigenen Server geladen und übermittelt keine Daten an Dritte. Ihre Auswahl (welche Kategorien Sie wann erlaubt haben) wird im Local Storage Ihres Browsers unter dem Schlüssel <code>inn_consent_v2</code> gespeichert, damit sie bei späteren Besuchen berücksichtigt werden kann; nach sechs Monaten fragen wir erneut.</p>
+    <p>Sie können Ihre Auswahl jederzeit über &bdquo;Cookie-Einstellungen&ldquo; im Footer der Website oder im Panel ändern oder widerrufen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. c DSGVO i. V. m. Art. 7 Abs. 1 DSGVO (Nachweis der Einwilligung); die Speicherung der Auswahl auf Ihrem Endgerät ist hierfür im Sinne von &sect; 25 Abs. 2 Nr. 2 TDDDG unbedingt erforderlich.</p>
 </section>
 
 <section>
-    <h2>20. Werbung mit Google AdSense</h2>
-    <p>Wir können Werbung über Google AdSense, einen Dienst von Google, anzeigen. Werbe-Cookies und vergleichbare Technologien werden erst gesetzt, nachdem Sie über den Consent Manager Ihre Einwilligung erteilt haben. Dabei können technische Daten wie die IP-Adresse sowie Geräte- und Nutzungsinformationen an Google übermittelt und zur Ausspielung und Messung von Werbung verwendet werden. Rechtsgrundlage ist Ihre Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO, die Sie jederzeit mit Wirkung für die Zukunft über die Einwilligungseinstellungen widerrufen können.</p>
+    <h2>20. Werbung mit Adsterra</h2>
+    <p>Auf unseren Informationsseiten und im Free-Minecraft-Bereich des Panels zeigen wir Werbung über das Werbenetzwerk Adsterra an, betrieben von der AD MARKET LIMITED, Christaki Kranou 49, Germasogeia, 4041 Limassol, Zypern, zusammen mit ihrem verbundenen Unternehmen ADMEDIA LLC FZ, Dubai, Vereinigte Arabische Emirate (&bdquo;Adsterra&ldquo;). Auf unseren Rechtstexten, den Kontakt-, Kündigungs- und Missbrauchsseiten sowie im übrigen Panel gibt es keine Werbung. Auf der Website wird Werbung nur Besuchern angezeigt, die nicht eingeloggt sind.</p>
+    <p>Die Skripte von Adsterra werden erst geladen, nachdem Sie in unserem Einwilligungsbanner der Kategorie &bdquo;Werbung&ldquo; zugestimmt haben. Ohne Ihre Einwilligung wird keine Verbindung zu Adsterra aufgebaut. Nach dem Laden setzt Adsterra Cookies und vergleichbare Technologien auf Ihrem Endgerät und verarbeitet Ihre IP-Adresse, Browser- und Geräteinformationen, die aufgerufene Seite, die verweisende Seite sowie Ihre Interaktionen mit den Anzeigen (Einblendungen, Klicks), um Anzeigen auszuwählen, auszuliefern und abzurechnen, Betrug zu verhindern und den Erfolg zu messen. Adsterra kann diese Daten an Werbetreibende und Werbepartner in seinem Netzwerk weitergeben. Wie lange die Cookies auf Ihrem Endgerät verbleiben, legt Adsterra fest.</p>
+    <p>Rechtsgrundlage für das Speichern und Auslesen von Informationen auf Ihrem Endgerät ist &sect; 25 Abs. 1 TDDDG, für die weitere Verarbeitung Art. 6 Abs. 1 lit. a DSGVO, jeweils Ihre Einwilligung. Sie können sie jederzeit mit Wirkung für die Zukunft über &bdquo;Cookie-Einstellungen&ldquo; widerrufen; ab dem nächsten Seitenaufruf wird keine Werbung mehr geladen.</p>
+    <p>Für die Erhebung der Daten auf unseren Seiten und ihre Übermittlung an Adsterra sind wir und Adsterra gemeinsam verantwortlich im Sinne von Art. 26 DSGVO. Für alle weiteren Verarbeitungen ist allein Adsterra verantwortlich. Sie können Ihre Rechte sowohl uns als auch Adsterra gegenüber geltend machen. Adsterra kann Daten außerhalb des Europäischen Wirtschaftsraums verarbeiten, unter anderem in den Vereinigten Arabischen Emiraten, für die kein Angemessenheitsbeschluss der Europäischen Kommission besteht; nach Angaben von Adsterra erfolgen solche Übermittlungen auf Grundlage von EU-Standardvertragsklauseln (Art. 46 Abs. 2 lit. c DSGVO). Weitere Informationen: <a href="https://adsterra.com/privacy-policy/" target="_blank" rel="noopener noreferrer">adsterra.com/privacy-policy</a>.</p>
 </section>
 
 <section>
@@ -379,7 +385,7 @@
     <ul>
       <li>ob Ihre IP-Adresse zu einem VPN, Proxy, Tor oder einem Hosting- bzw. Rechenzentrumsnetz gehört. Dazu gleichen wir sie mit öffentlich verfügbaren Listen ab, die wir herunterladen und auf unseren eigenen Servern speichern. Ihre IP-Adresse wird für diese Prüfung nicht an Dritte übermittelt;</li>
       <li>ob Ihre IP-Adresse oder eine in Ihrem Konto verwendete Zahlungskarte in den letzten 30 Tagen von einem Kundenkonto genutzt wurde, das wir wegen Missbrauchs gesperrt haben;</li>
-      <li>ob das Land Ihrer Zahlungskarte, das uns unser Zahlungsdienstleister Stripe zusammen mit einer pseudonymen Kartenkennung (Fingerprint) übermittelt, zum Land Ihrer IP-Adresse passt, das Cloudflare ermittelt, und welche Zahlungsarten Sie genutzt haben.</li>
+      <li>ob das Land Ihrer Zahlungskarte, das uns unsere Zahlungsdienstleister Stripe und Mollie zusammen mit einer pseudonymen Kartenkennung (Fingerprint) übermitteln, zum Land Ihrer IP-Adresse passt, das Cloudflare ermittelt, und welche Zahlungsarten Sie genutzt haben.</li>
     </ul>
     <p>Je nach Ergebnis wird die Registrierung oder Bestellung abgelehnt oder Ihr Konto kann nur einen Server betreiben, bis es 14 Tage alt ist und Sie insgesamt mindestens 10 EUR bezahlt haben. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen) sowie Art. 6 Abs. 1 lit. f DSGVO auf Grundlage unseres berechtigten Interesses, unsere Infrastruktur, unsere IP-Adressen und Dritte vor Missbrauch zu schützen. Ihre Rechte bei diesen automatisierten Entscheidungen finden Sie in Abschnitt 28.</p>
     <p><strong>Risikoübersicht für unsere Mitarbeiter.</strong> Um Betrug und Missbrauch zu verhindern, sehen unsere Mitarbeiter im Kundenpanel die IP-Adressen, von denen Sie sich angemeldet haben, mit dem Land (ermittelt über eine Datenbank auf unseren eigenen Servern), ob diese Adressen zu einem VPN-, Hosting- oder Tor-Netz gehören, die letzten vier Ziffern und das Land der Zahlungskarten, mit denen Sie bezahlt haben, sowie Kundenkonten, die über dieselbe IP-Adresse, dieselbe Zahlungskarte oder Guthabenüberweisungen mit Ihrem Konto verbunden sind. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO auf Grundlage unseres berechtigten Interesses, Betrug und Missbrauch zu verhindern. Diese Informationen werden nicht an Dritte weitergegeben.</p>
@@ -390,10 +396,10 @@
     <h2>24. Empfänger von Daten</h2>
     <p>Personenbezogene Daten können an externe Empfänger übermittelt werden, soweit dies für die genannten Zwecke erforderlich ist. Hierzu gehören insbesondere:</p>
     <ul>
-        <li>Zahlungsdienstleister wie Stripe und OxaPay (PayPal nur für Zahlungen bis zum 1. November 2026).</li>
+        <li>Zahlungsdienstleister wie Mollie, Stripe und OxaPay (PayPal nur für Zahlungen bis zum 1. November 2026).</li>
         <li>Der für den Versand transaktionaler E-Mails konfigurierte E-Mail-Transport-(SMTP-)Anbieter.</li>
         <li>Bot-Schutz- und Sicherheitsdienste wie InstantBlock.</li>
-        <li>Einwilligungsverwaltungs- und Werbedienste wie der Silktide Consent Manager und Google AdSense.</li>
+        <li>Das Werbenetzwerk Adsterra (AD MARKET LIMITED, Zypern, und ADMEDIA LLC FZ, Vereinigte Arabische Emirate), nur mit Ihrer Einwilligung (siehe Abschnitt 20).</li>
         <li>Der Domain-Registrar Porkbun (für Domain-Registrierung und WHOIS-Daten).</li>
         <li>OAuth- und Identitätsdienste wie Discord, Google und GitHub.</li>
         <li>Technische Infrastruktur- und Verwaltungsdienste wie Tube-Hosting (gemietete Server und DDoS-Filterung), Cloudflare (CDN/Proxy), Proxmox oder VNC-bezogene Systeme.</li>
@@ -404,7 +410,7 @@
 
 <section>
     <h2>25. Internationale Datenübermittlungen</h2>
-    <p>Einige der eingesetzten Anbieter können Daten in Ländern außerhalb der Europäischen Union bzw. des Europäischen Wirtschaftsraums verarbeiten, insbesondere in den USA. Soweit dies der Fall ist, stellen wir geeignete Garantien sicher, etwa Angemessenheitsbeschlüsse, eine Zertifizierung nach dem EU-US Data Privacy Framework, EU-Standardvertragsklauseln (SCC) oder vergleichbare Schutzmechanismen des jeweiligen Anbieters, soweit nicht unmittelbar eine gesetzliche Erlaubnis greift.</p>
+    <p>Einige der eingesetzten Anbieter können Daten in Ländern außerhalb der Europäischen Union bzw. des Europäischen Wirtschaftsraums verarbeiten, insbesondere in den USA und, für Werbung über Adsterra, in den Vereinigten Arabischen Emiraten. Soweit dies der Fall ist, stellen wir geeignete Garantien sicher, etwa Angemessenheitsbeschlüsse, eine Zertifizierung nach dem EU-US Data Privacy Framework, EU-Standardvertragsklauseln (SCC) oder vergleichbare Schutzmechanismen des jeweiligen Anbieters, soweit nicht unmittelbar eine gesetzliche Erlaubnis greift.</p>
 </section>
 
 <section>
@@ -510,6 +516,7 @@
             <a href="/de/standards">Standards</a>
             <a href="/sources">Sources</a>
             <a href="/de/cancel-contract">Verträge hier kündigen</a>
+            <a href="#" onclick="window.innConsent&&innConsent.open();return false">Cookie-Einstellungen</a>
           </div>
         </div>
         <div class="ftr-badges">
@@ -533,6 +540,7 @@
       </footer>
     </main>
 
-    <script src="/js/lunaris.js?v=xmas10" defer></script>
-  </body>
+    <script src="/js/lunaris.js?v=ev1796139120" defer></script>
+  <script src="/api/v1/public/events/site.js?v=ev1796138568" defer></script>
+</body>
 </html>
